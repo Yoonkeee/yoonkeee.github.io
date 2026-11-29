@@ -71,6 +71,12 @@ section.section {
   margin-top: 16px;
 }
 
+/* The resume PDF sets its key phrases in SemiBold. */
+.entryBody strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .work {
   margin-top: 28px;
   border-top: 1px solid var(--line);

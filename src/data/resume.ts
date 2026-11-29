@@ -2,6 +2,7 @@ import type { InlineLink } from "./portfolio";
 
 export type Bullet = {
   text: string;
+  strong?: string[];
 };
 
 export type Work = {
@@ -17,6 +18,7 @@ export type Job = {
   period: string;
   meta: string[];
   desc: string;
+  descStrong?: string[];
   summary?: string;
   works?: Work[];
   bullets?: Bullet[];
@@ -62,6 +64,7 @@ export const experience: Job[] = [
     period: "2024. 02 ~ 2026. 11",
     meta: ["2년 10개월", "CLAP 웹 프론트엔드"],
     desc: "기업용 성과관리 SaaS CLAP의 Next.js 기반 웹과 모바일 프론트엔드를 개발하며 사내 AX를 주도했습니다.",
+    descStrong: ["사내 AX"],
     summary:
       "AI로 피처를 개발하며 의도와 다르게 구현되거나 버그가 늘어나는 문제를 해결하기 위해 하네스를 깊게 파고들었고, 개발 속도를 높이면서도 QA 단계에서 발생하는 이슈는 줄일 수 있었습니다.",
     works: [
@@ -71,6 +74,7 @@ export const experience: Job[] = [
         bullets: [
           {
             text: "목표 및 평가 관리, 기업용 인증(MFA, FIDO), 다국어(i18n) 등 주요 피처 27개를 개발했습니다.",
+            strong: ["주요 피처 27개"],
           },
           {
             text: "대규모 조직도 업로드 시 다른 관리자가 새 파일을 올리면 검수 중이던 데이터가 덮어써져 날아가는 초기 기획의 문제를 발견해, 업로드 잠금과 이어받기 구조로 기획과 API 흐름을 바꿔 해결했습니다.",
@@ -83,12 +87,14 @@ export const experience: Job[] = [
         bullets: [
           {
             text: "테크 스펙 기반 코드 초안 생성, Subagent 교차 검증 등 개발 단계별 공용 스킬과 Claude + GitHub Actions 기반의 AI 코드 리뷰를 구축해 팀에 정착시켰습니다.",
+            strong: ["AI 코드 리뷰를 구축"],
           },
           {
             text: "코드베이스를 분석해 암묵적인 컨벤션을 팀 규칙으로 문서화하고, Frontmatter로 적용 경로를 분리해 Context window를 효율적으로 관리했습니다.",
           },
           {
             text: "화면별 경로와 권한 조건을 추출한 프로덕트 맵과 브라우저 플레이북, Figma 명세 기반의 TC 자동 실행 스킬을 만들어 QA 단계에 넘기기 전 버그를 잡아내는 자체 QA 프로세스를 구축했습니다.",
+            strong: ["프로덕트 맵과 브라우저 플레이북", "자체 QA 프로세스"],
           },
         ],
       },
@@ -98,9 +104,11 @@ export const experience: Job[] = [
         bullets: [
           {
             text: "기획팀의 핵심 워크플로우로 자리 잡은 다국어 처리 자동화 도구를 만들었습니다. Figma 문구 추출부터 기존 키 재사용 판별, 번역, 시트 반영까지의 과정을 한 번에 처리하도록 구현했습니다.",
+            strong: ["다국어 처리 자동화 도구"],
           },
           {
             text: "고객사 평가 양식을 CLAP 양식으로 옮기던 CSM팀의 수작업 공수를 AI 스킬로 크게 줄이고, 기존 수작업 사례 기반의 Eval과 CLAP 스키마 검증 과정을 넣어 정확도를 높였습니다.",
+            strong: ["기존 수작업 사례 기반의 Eval"],
           },
         ],
       },
@@ -110,9 +118,11 @@ export const experience: Job[] = [
         bullets: [
           {
             text: "재택근무 중인 동료의 현재 근무 상태를 알려면 Slack 메시지를 거슬러 올라가 찾아야 했던 문제를 해결하기 위해, 전 직원 근무 현황판을 만들고 Slack 프로필 상태와 자동 연동되도록 구현했습니다.",
+            strong: ["전 직원 근무 현황판", "Slack 프로필 상태와 자동 연동"],
           },
           {
             text: "각자 엑셀에 직접 입력해 계산하던 주간 근무 시간 집계를 자동화해, 70여 명의 임직원이 매일 누적 근무 시간을 확인하고 관리하는 데 사용했습니다.",
+            strong: ["주간 근무 시간 집계를 자동화", "70여 명의 임직원"],
           },
         ],
       },
@@ -128,6 +138,7 @@ export const experience: Job[] = [
     bullets: [
       {
         text: "고객사에서 기존에 사용하던 그룹웨어의 데이터를 새 시스템으로 이관하는 작업을 Python으로 자동화해 2억 원 규모 수주에 기여했습니다. 고객사별 설정만 분리한 인터페이스로 설계해 이후 다른 두 프로젝트에서도 그대로 재사용했습니다.",
+        strong: ["Python으로 자동화해 2억 원 규모 수주"],
       },
     ],
   },
@@ -142,9 +153,11 @@ export const sideProjects: SideProject[] = [
     bullets: [
       {
         text: "실제 필라테스 센터에서 회원 300여 명과 강사 15명이 사용 중인 서비스입니다. 회원의 개인 및 그룹 레슨 예약과 강사의 레슨 일지 기록 및 스케줄 관리를 비롯해, 회원권 판매 시 전자 계약과 카카오톡 알림 연동까지 지원하고 있습니다.",
+        strong: ["회원 300여 명과 강사 15명이 사용 중", "전자 계약과 카카오톡 알림 연동"],
       },
       {
         text: "SpecKit 기반의 SDD(명세 주도 개발)를 적용해 도메인 명세와 구현 계획을 먼저 수립하고 개발하며, 1인 개발 환경에서도 복잡한 예약, 결제 로직을 안정적으로 구축했습니다.",
+        strong: ["SDD(명세 주도 개발)"],
       },
     ],
     stack: ["Next.js", "TypeScript", "Prisma", "Node.js", "PostgreSQL"],
@@ -157,9 +170,11 @@ export const sideProjects: SideProject[] = [
     bullets: [
       {
         text: "수기 장부로 인해 4시간, 8시간 단위로만 운영되던 매장에 5분 단위 자동 차감과 입퇴장 및 잔여 시간 안내 자동화를 도입해, 1년 후 매장 매출이 54% 증가했습니다.",
+        strong: ["1년 후 매장 매출이 54% 증가"],
       },
       {
         text: "현장의 요구사항을 반영해 호텔링 예약 관리 등의 기능을 꾸준히 확장하며 2023년부터 유료 운영하고 있습니다.",
+        strong: ["2023년부터 유료 운영"],
       },
     ],
     stack: ["Next.js", "TypeScript", "Python", "FastAPI", "MariaDB"],

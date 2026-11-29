@@ -3,23 +3,37 @@ import type { InlineLink } from "@/data/portfolio";
 
 type LinkedTextProps = {
   text: string;
-  /** Phrases in `text`, in reading order, that become links in place. */
+  /** Phrases in `text` that become links in place. */
   links?: readonly InlineLink[];
+  /** Phrases in `text` set in bold in place, like the bold phrases of the resume PDF. */
+  strong?: readonly string[];
 };
 
-export function LinkedText({ text, links = [] }: LinkedTextProps) {
+type Mark = { phrase: string; render: (key: number) => ReactNode };
+
+export function LinkedText({ text, links = [], strong = [] }: LinkedTextProps) {
+  const marks: Mark[] = [
+    ...links.map((link) => ({
+      phrase: link.text,
+      render: (key: number) => (
+        <a key={key} href={link.href}>
+          {link.text}
+        </a>
+      ),
+    })),
+    ...strong.map((phrase) => ({ phrase, render: (key: number) => <strong key={key}>{phrase}</strong> })),
+  ];
+  const placed = marks
+    .map((mark) => ({ ...mark, start: text.indexOf(mark.phrase) }))
+    .filter((mark) => mark.start >= 0)
+    .sort((a, b) => a.start - b.start);
+
   const parts: ReactNode[] = [];
   let cursor = 0;
-  for (const link of links) {
-    const start = text.indexOf(link.text, cursor);
-    if (start < 0) continue;
-    parts.push(
-      text.slice(cursor, start),
-      <a key={link.href} href={link.href}>
-        {link.text}
-      </a>,
-    );
-    cursor = start + link.text.length;
+  for (const mark of placed) {
+    if (mark.start < cursor) continue;
+    parts.push(text.slice(cursor, mark.start), mark.render(mark.start));
+    cursor = mark.start + mark.phrase.length;
   }
   if (parts.length === 0) return text;
 

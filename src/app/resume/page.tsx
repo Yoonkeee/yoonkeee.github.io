@@ -49,6 +49,7 @@ export default function ResumePage() {
                   role={job.role}
                   meta={[job.period, ...job.meta]}
                   desc={job.desc}
+                  descStrong={job.descStrong}
                   summary={job.summary}
                 >
                   {job.works?.map((work) => (

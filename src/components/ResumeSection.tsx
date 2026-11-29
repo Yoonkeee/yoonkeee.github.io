@@ -47,6 +47,7 @@ export function Entry({
   role,
   meta,
   desc,
+  descStrong,
   summary,
   children,
 }: {
@@ -54,6 +55,7 @@ export function Entry({
   role?: string;
   meta: string[];
   desc: string;
+  descStrong?: string[];
   summary?: string;
   children: ReactNode;
 }) {
@@ -79,7 +81,9 @@ export function Entry({
         </p>
       </header>
       <div className={styles.entryBody}>
-        <p className={styles.desc}>{desc}</p>
+        <p className={styles.desc}>
+          <LinkedText text={desc} strong={descStrong} />
+        </p>
         {summary && <p className={styles.summary}>{summary}</p>}
         {children}
       </div>
@@ -115,7 +119,9 @@ export function BulletList({ bullets }: { bullets: Bullet[] }) {
   return (
     <ul className={styles.bullets}>
       {bullets.map((bullet) => (
-        <li key={bullet.text}>{bullet.text}</li>
+        <li key={bullet.text}>
+          <LinkedText text={bullet.text} strong={bullet.strong} />
+        </li>
       ))}
     </ul>
   );
