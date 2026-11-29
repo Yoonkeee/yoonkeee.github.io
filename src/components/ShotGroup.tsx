@@ -15,9 +15,15 @@ const SIZES: Record<FrameKind, string> = {
 
 const INLINE_SCALE = 0.6;
 
+const inlineWidth = (shot: Shot) => Math.round(imageOf(shot.image).large.width * INLINE_SCALE);
+
 export function ShotGroup({ frame, shots }: { frame: FrameKind; shots: Shot[] }) {
   return (
-    <div className={styles.group} data-frame={frame}>
+    <div
+      className={styles.group}
+      data-frame={frame}
+      style={{ "--inline-width": `${Math.max(...shots.map(inlineWidth))}px` } as CSSProperties}
+    >
       {shots.map((shot) => {
         const { large } = imageOf(shot.image);
 
@@ -25,7 +31,7 @@ export function ShotGroup({ frame, shots }: { frame: FrameKind; shots: Shot[] })
           <figure
             key={shot.image}
             className={styles.figure}
-            style={{ "--shot-width": `${Math.round(large.width * INLINE_SCALE)}px` } as CSSProperties}
+            style={{ "--shot-width": `${inlineWidth(shot)}px` } as CSSProperties}
           >
             <ZoomButton
               className={styles.frame}
