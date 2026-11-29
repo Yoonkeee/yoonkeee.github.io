@@ -297,7 +297,7 @@ export const projects: Project[] = [
         shots: [
           {
             image: "fit-studio-architecture",
-            caption: "회원용 모바일 PWA와 운영자 및 강사용 관리 웹을 제공하고, 결제와 전자 계약, 카카오 알림톡을 연동한 구조",
+            caption: "회원용 모바일 PWA와 운영자 및 강사용 관리 웹을 제공하고, 전자 계약과 카카오 알림톡을 연동한 구조",
           },
         ],
       },
