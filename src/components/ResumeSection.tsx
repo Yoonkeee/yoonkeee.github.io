@@ -115,16 +115,7 @@ export function BulletList({ bullets }: { bullets: Bullet[] }) {
   return (
     <ul className={styles.bullets}>
       {bullets.map((bullet) => (
-        <li key={bullet.text}>
-          {bullet.sub ? <span className={styles.bulletTitle}>{bullet.text}</span> : bullet.text}
-          {bullet.sub && (
-            <ul className={styles.subBullets}>
-              {bullet.sub.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
-        </li>
+        <li key={bullet.text}>{bullet.text}</li>
       ))}
     </ul>
   );

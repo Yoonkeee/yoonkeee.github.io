@@ -122,22 +122,6 @@ section.section {
   content: "";
 }
 
-.bulletTitle {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.subBullets {
-  display: grid;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.subBullets li {
-  padding-left: 16px;
-  border-left: 1px solid var(--line);
-}
-
 .stack {
   margin-top: 14px;
   color: var(--ink-muted);
