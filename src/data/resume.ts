@@ -217,5 +217,5 @@ export const activities: Record[] = [
 export const education: Record[] = [
   { period: "2013 ~ 2021", title: "한양대학교", note: "소프트웨어학부 졸업" },
   { period: "2023. 06 ~ 2023. 12", title: "F-Lab", note: "프론트엔드 멘토링 수료" },
-  { period: "2019", title: "SW/ICT 종합학술대회", note: "우수상" },
+  { period: "2019", title: "한양대학교 SW/ICT 종합학술대회", note: "우수상" },
 ];
