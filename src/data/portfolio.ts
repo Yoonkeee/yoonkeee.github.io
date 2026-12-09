@@ -84,13 +84,12 @@ export type Feedback = FeedbackNote | FeedbackReview;
 
 export const profile = {
   name: "김윤기",
-  role: "프론트엔드 개발자",
+  role: "Product Engineer",
   stack: "React · Next.js · TypeScript",
   intro: [
-    "Next.js 기반의 웹과 모바일 프론트엔드를 개발해 왔습니다.",
-    "AI를 깊이 다루게 되면서 혼자 해결할 수 있는 일의 한계가 사라지는 것을 체감했고, 프론트엔드라는 경계를 넘어 백엔드, QA, 기획, 디자인까지 아우르는 Product Engineer를 지향합니다.",
-    "팀의 생산성을 높이고 불편함을 해소하기 위해 스스로 문제를 정의하고 개선책을 찾아 실행해 왔습니다.",
-    "타 직군과의 소통에도 능숙하며, 좋은 팀 분위기를 만들기 위해 노력합니다.",
+    "프론트엔드 이해도를 기반으로 백엔드, QA, 기획, 디자인까지 영역을 넓혀가는 Product Engineer입니다.",
+    "스스로 생각하고 판단하는 능력이 중요하다고 여깁니다. AI는 많은 걸 빠르게 만들어 주지만, 선택의 이유와 근거를 더욱 중요하게 생각합니다. 그래야 결과물에 책임을 질 수 있고, 잘못된 부분을 빠르게 개선할 수 있기 때문입니다.",
+    "팀 내에서는 스스로 문제를 정의하고 개선책을 찾아 실행하여 팀의 생산성을 높이고 불편함을 해소했습니다. 나아가 현장의 어려움을 해결하기 위해 풀스택으로 만든 2개의 앱을 유료로 운영 중입니다.",
   ],
   email: "yoonkeee@gmail.com",
   github: { label: "github.com/Yoonkeee", url: "https://github.com/Yoonkeee" },
