@@ -42,7 +42,7 @@
 
 /* Shares its width with the contents list below, so the first screen reads as one column. */
 .column > .lead {
-  max-width: var(--measure-wide);
+  max-width: var(--measure-intro);
   margin-top: 20px;
   font-size: var(--fs-lead);
 }

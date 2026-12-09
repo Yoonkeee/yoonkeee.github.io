@@ -1,5 +1,5 @@
 .toc {
-  max-width: var(--measure-wide);
+  max-width: var(--measure-intro);
   margin-top: clamp(32px, 4vw, 44px);
 }
 
