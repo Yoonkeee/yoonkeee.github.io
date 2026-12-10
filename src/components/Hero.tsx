@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { profile } from "@/data/portfolio";
 import { GithubIcon, MailIcon } from "./icons";
+import { LinkedText } from "./LinkedText";
 import styles from "./Hero.module.css";
 
 export function Hero({ children }: { children: ReactNode }) {
@@ -17,7 +18,7 @@ export function Hero({ children }: { children: ReactNode }) {
         <p className={styles.lead}>
           {profile.intro.map((sentence) => (
             <span key={sentence} className={styles.sentence}>
-              {sentence}{" "}
+              <LinkedText text={sentence} strong={profile.introStrong} />{" "}
             </span>
           ))}
         </p>

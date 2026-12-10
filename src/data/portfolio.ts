@@ -91,6 +91,7 @@ export const profile = {
     "스스로 생각하고 판단하는 능력이 중요하다고 여깁니다. AI는 많은 걸 빠르게 만들어 주지만, 선택의 이유와 근거를 더욱 중요하게 생각합니다. 그래야 결과물에 책임을 질 수 있고, 잘못된 부분을 빠르게 개선할 수 있기 때문입니다.",
     "팀 내에서는 스스로 문제를 정의하고 개선책을 찾아 실행하여 팀의 생산성을 높이고 불편함을 해소했습니다. 나아가 현장의 어려움을 해결하기 위해 풀스택으로 만든 2개의 앱을 유료로 운영 중입니다.",
   ],
+  introStrong: ["Product Engineer"],
   email: "yoonkeee@gmail.com",
   github: { label: "github.com/Yoonkeee", url: "https://github.com/Yoonkeee" },
 } as const;
