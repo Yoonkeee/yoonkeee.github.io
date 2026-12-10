@@ -11,10 +11,7 @@ export function Hero({ children }: { children: ReactNode }) {
         <h1 id="hero-name" className={styles.name}>
           {profile.name}
         </h1>
-        <p className={styles.role}>
-          <span>{profile.role}</span>{" "}
-          <span className={styles.stack}>{profile.stack}</span>
-        </p>
+        <p className={styles.role}>{profile.role}</p>
         <p className={styles.lead}>
           {profile.intro.map((sentence) => (
             <span key={sentence} className={styles.sentence}>
