@@ -69,6 +69,8 @@ export function Stage({ head, steps }: StageProps) {
         );
       if (pinnable && !fits) root.dataset.mode = "flow";
       root.style.removeProperty("height");
+      // Marks the pinned range for smooth scrolls that should not glide through it (see `approach`).
+      sticky.toggleAttribute("data-pinned", fits);
       layoutRef.current = { pinned: fits, top };
     };
 

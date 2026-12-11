@@ -5,17 +5,31 @@ import { useEffect } from "react";
 /** Window event fired with the clicked link as `detail`, just before an in-page jump scrolls away from it. */
 export const IN_PAGE_JUMP = "in-page-jump";
 
+/** Scroll ranges over which a `[data-pinned]` sticky element holds the screen still while the page scrolls. */
+function pinnedRanges() {
+  return [...document.querySelectorAll<HTMLElement>("[data-pinned]")].map((sticky) => {
+    const holder = sticky.parentElement!.getBoundingClientRect();
+    const start = holder.top + window.scrollY - (parseFloat(getComputedStyle(sticky).top) || 0);
+    return { start, end: start + holder.height - sticky.offsetHeight };
+  });
+}
+
 /**
  * Call before a smooth scroll to `top`. A smooth scroll across the whole page moves hundreds of pixels a frame and
  * stutters while the browser paints every screen it passes, so a trip longer than three screens first lands two
- * screens short of `top` at once, leaving the smooth scroll only the last two screens.
+ * screens short of `top` at once, leaving the smooth scroll only the last two screens. The smooth part also starts
+ * past any pinned range on the way, where the screen would stand still mid-scroll and read as a stall.
  */
 export function approach(top: number) {
-  const distance = top - window.scrollY;
+  const from = window.scrollY;
+  const direction = Math.sign(top - from);
   const glide = window.innerHeight * 2;
-  if (Math.abs(distance) > glide * 1.5) {
-    window.scrollTo({ top: top - Math.sign(distance) * glide, behavior: "instant" });
+  let start = Math.abs(top - from) > glide * 1.5 ? top - direction * glide : from;
+  for (const range of pinnedRanges()) {
+    if (direction > 0 && range.end > start && range.end < top) start = range.end;
+    if (direction < 0 && range.start < start && range.start > top) start = range.start;
   }
+  if (start !== from) window.scrollTo({ top: start, behavior: "instant" });
 }
 
 /**
