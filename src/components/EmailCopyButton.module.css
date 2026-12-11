@@ -1,0 +1,49 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Floats above the button, in the hero's empty top margin: below it would cover the GitHub chip once the buttons wrap on phones, and staying out of flow keeps the layout still. */
+.notice {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 1;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.notice[data-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notice {
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      visibility 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    transition:
+      opacity 120ms linear,
+      visibility 120ms;
+  }
+
+  .notice[data-visible="false"] {
+    transform: translateX(-50%);
+  }
+}

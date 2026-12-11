@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { profile } from "@/data/portfolio";
-import { GithubIcon, MailIcon } from "./icons";
+import { EmailCopyButton } from "./EmailCopyButton";
+import { GithubIcon } from "./icons";
 import { LinkedText } from "./LinkedText";
 import styles from "./Hero.module.css";
 
@@ -20,10 +21,7 @@ export function Hero({ children }: { children: ReactNode }) {
           ))}
         </p>
         <div className={styles.actions}>
-          <a className={styles.primary} href={`mailto:${profile.email}`}>
-            <MailIcon />
-            {profile.email}
-          </a>
+          <EmailCopyButton email={profile.email} className={styles.primary} />
           <a className={styles.secondary} href={profile.github.url}>
             <GithubIcon />
             {profile.github.label}

@@ -65,6 +65,7 @@
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition:
     background-color 160ms ease,
     transform 160ms var(--ease-out);
