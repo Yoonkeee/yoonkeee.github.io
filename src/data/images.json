@@ -101,12 +101,12 @@
     "large": {
       "src": "/images/fit-studio-architecture.webp",
       "width": 2000,
-      "height": 1061
+      "height": 1000
     },
     "small": {
       "src": "/images/fit-studio-architecture-sm.webp",
       "width": 1000,
-      "height": 530
+      "height": 500
     }
   },
   "fit-studio-schedule": {

@@ -42,7 +42,9 @@ function ProjectHead({ project, titleId }: { project: Project; titleId: string }
             ),
         )}
       </dl>
-      <p className={styles.summary}>{project.summary}</p>
+      <p className={styles.summary}>
+        <LinkedText text={project.summary} strong={project.summaryStrong} />
+      </p>
     </header>
   );
 }
@@ -75,7 +77,7 @@ function ProjectBody({ project, head }: { project: Project; head: ReactNode }) {
 }
 
 function stepView(step: StageStep): StageStepView {
-  const points = step.points ?? (step.body ? [{ body: step.body }] : []);
+  const points = step.points ?? [];
 
   return {
     id: step.shots.map((shot) => shot.image).join("+"),
@@ -85,17 +87,19 @@ function stepView(step: StageStep): StageStepView {
   };
 }
 
-/** One bullet per sentence, so a paragraph reads as a list of short lines. */
 function PointList({ points }: { points: Point[] }) {
   return (
     <ul className={styles.points}>
-      {points.flatMap((point) =>
-        point.body.split(/(?<=[.?!])\s+/).map((sentence) => (
-          <li key={sentence}>
-            <LinkedText text={sentence} links={point.link && [point.link]} />
-          </li>
-        )),
-      )}
+      {points.map((point) => (
+        <li key={point.body}>
+          {point.body.split("\n").map((line, index) => (
+            <Fragment key={line}>
+              {index > 0 && <br />}
+              <LinkedText text={line} links={point.links} strong={point.strong} />
+            </Fragment>
+          ))}
+        </li>
+      ))}
     </ul>
   );
 }
@@ -103,22 +107,17 @@ function PointList({ points }: { points: Point[] }) {
 function EditorialBody({ project }: { project: EditorialProject }) {
   return (
     <div className={styles.column}>
-      <dl className={styles.metrics}>
-        {project.metrics.map((metric) => (
-          <div key={metric.label}>
-            <dt>{metric.label}</dt>
-            <dd>{metric.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {project.metrics && (
+        <dl className={styles.metrics}>
+          {project.metrics.map((metric) => (
+            <div key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <PointList points={project.points} />
-      <div className={styles.story}>
-        {project.story.paragraphs.map((paragraph) => (
-          <p key={paragraph}>
-            <LinkedText text={paragraph} links={[project.story.link]} />
-          </p>
-        ))}
-      </div>
     </div>
   );
 }

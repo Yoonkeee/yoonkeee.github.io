@@ -139,14 +139,10 @@ section.project {
   margin-top: 40px;
 }
 
-.story {
-  margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.story p + p {
-  margin-top: 1em;
+.summary strong,
+.points strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 @media (min-width: 1024px) {
