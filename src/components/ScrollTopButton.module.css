@@ -1,10 +1,18 @@
-.button {
+/* Holds the back-to-top button and, to its left, the return button. Only the buttons take pointer events. */
+.dock {
   position: fixed;
   /* Its right edge sits on the content's right edge (the centered container minus its gutter), at least 16px from the window edge. */
   --content-edge: max(var(--gutter), (100% - var(--container-max, 1400px)) / 2, 16px + env(safe-area-inset-right));
   right: var(--content-edge);
   bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.button {
   display: grid;
   place-items: center;
   width: 48px;
@@ -15,6 +23,7 @@
   background: var(--accent);
   color: var(--on-accent);
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .button:hover {
@@ -29,7 +38,7 @@
 
 /* Where a section index is shown, the right edge meets the end of the index's longest entry instead. */
 @supports (anchor-name: --a) {
-  .button {
+  .dock {
     right: anchor(--page-index right, var(--content-edge));
   }
 }

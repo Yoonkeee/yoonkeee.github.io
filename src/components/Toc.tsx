@@ -4,7 +4,7 @@ export type TocEntry = { href: string; no: string; title: string; note?: string 
 
 export function Toc({ entries }: { entries: TocEntry[] }) {
   return (
-    <nav id="toc" aria-label="목차" className={styles.toc}>
+    <nav id="toc" aria-label="목차" className={styles.toc} data-return-label="목차로 돌아가기">
       <ol className={styles.index}>
         {entries.map((entry) => (
           <li key={entry.href}>

@@ -9,7 +9,12 @@ export function ProjectSection({ project }: { project: Project }) {
   const titleId = `${project.id}-title`;
 
   return (
-    <section id={project.id} className={`container ${styles.project}`} aria-labelledby={titleId}>
+    <section
+      id={project.id}
+      className={`container ${styles.project}`}
+      aria-labelledby={titleId}
+      data-return-label={`${project.no}번으로 돌아가기`}
+    >
       <div className={styles.frame}>
         <ProjectBody project={project} head={<ProjectHead project={project} titleId={titleId} />} />
       </div>

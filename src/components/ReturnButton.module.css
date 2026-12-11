@@ -1,0 +1,52 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.button:hover {
+  background: var(--accent-wash);
+}
+
+/* Leaving is slow on purpose: the reader has just arrived back, and the button should not vanish under the pointer. */
+.button[data-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease,
+    visibility 0s 900ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      visibility 0s;
+  }
+
+  .button[data-visible="false"] {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition:
+      opacity 120ms linear,
+      visibility 0s;
+  }
+}

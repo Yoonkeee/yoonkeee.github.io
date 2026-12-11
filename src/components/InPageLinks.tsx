@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 
+/** Window event fired with the clicked link as `detail`, just before an in-page jump scrolls away from it. */
+export const IN_PAGE_JUMP = "in-page-jump";
+
 /**
  * Same-page anchor links scroll without adding a history entry or a #fragment to the URL,
  * so Back leaves the page instead of stepping through every section that was visited.
@@ -18,6 +21,7 @@ export function InPageLinks() {
       if (!target) return;
 
       event.preventDefault();
+      window.dispatchEvent(new CustomEvent(IN_PAGE_JUMP, { detail: link }));
       target.scrollIntoView({ block: "start" });
       // Fragment navigation moves keyboard focus to the target; keep that for skip links and section jumps.
       if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {

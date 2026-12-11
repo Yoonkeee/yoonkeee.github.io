@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpIcon } from "./icons";
+import { ReturnButton } from "./ReturnButton";
 import styles from "./ScrollTopButton.module.css";
 
 export function ScrollTopButton() {
@@ -33,14 +34,17 @@ export function ScrollTopButton() {
   };
 
   return (
-    <button
-      type="button"
-      className={styles.button}
-      data-visible={visible}
-      aria-label="맨 위로"
-      onClick={scrollToTop}
-    >
-      <ArrowUpIcon />
-    </button>
+    <div className={styles.dock}>
+      <ReturnButton />
+      <button
+        type="button"
+        className={styles.button}
+        data-visible={visible}
+        aria-label="맨 위로"
+        onClick={scrollToTop}
+      >
+        <ArrowUpIcon />
+      </button>
+    </div>
   );
 }
