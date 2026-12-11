@@ -7,13 +7,21 @@ import styles from "./ReturnButton.module.css";
 
 type Origin = { link: HTMLAnchorElement; top: number; left: boolean };
 
+/** "로" after a vowel or ㄹ, "으로" after any other final consonant of the last Hangul syllable. */
+function toParticle(place: string) {
+  const syllable = place.charCodeAt(place.length - 1) - 0xac00;
+  if (syllable < 0 || syllable > 11171) return "로";
+  const final = syllable % 28;
+  return final === 0 || final === 8 ? "로" : "으로";
+}
+
 /**
- * After an in-page link inside a block marked `data-return-label` is followed, offers the way back to where the
- * link was read. It shows once the page has left that spot and fades out when the reader comes back, by this
+ * After an in-page link inside a block marked `data-return-label` (the name of that place) is followed, offers the
+ * way back to where the link was read. It shows once the page has left that spot and fades out when the reader comes back, by this
  * button or by scrolling.
  */
 export function ReturnButton() {
-  const [label, setLabel] = useState("");
+  const [place, setPlace] = useState("");
   const [visible, setVisible] = useState(false);
   const origin = useRef<Origin | null>(null);
 
@@ -37,10 +45,10 @@ export function ReturnButton() {
     };
     const onJump = (event: Event) => {
       const link = (event as CustomEvent<HTMLAnchorElement>).detail;
-      const returnLabel = link.closest<HTMLElement>("[data-return-label]")?.dataset.returnLabel;
-      if (!returnLabel) return;
+      const returnPlace = link.closest<HTMLElement>("[data-return-label]")?.dataset.returnLabel;
+      if (!returnPlace) return;
       origin.current = { link, top: window.scrollY, left: false };
-      setLabel(returnLabel);
+      setPlace(returnPlace);
       setVisible(false);
     };
 
@@ -68,7 +76,10 @@ export function ReturnButton() {
   return (
     <button type="button" className={styles.button} data-visible={visible} onClick={goBack}>
       <ReturnIcon />
-      {label}
+      <span className={styles.text}>
+        <span className={styles.place}>{place}</span>
+        {`${toParticle(place)} 돌아가기`}
+      </span>
     </button>
   );
 }

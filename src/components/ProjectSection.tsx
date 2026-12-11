@@ -13,7 +13,7 @@ export function ProjectSection({ project }: { project: Project }) {
       id={project.id}
       className={`container ${styles.project}`}
       aria-labelledby={titleId}
-      data-return-label={`${project.no}번으로 돌아가기`}
+      data-return-label={`${project.no} ${project.title}`}
     >
       <div className={styles.frame}>
         <ProjectBody project={project} head={<ProjectHead project={project} titleId={titleId} />} />
