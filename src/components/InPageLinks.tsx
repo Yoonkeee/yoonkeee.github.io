@@ -7,14 +7,14 @@ export const IN_PAGE_JUMP = "in-page-jump";
 
 /**
  * Call before a smooth scroll to `top`. A smooth scroll across the whole page moves hundreds of pixels a frame and
- * stutters while the browser paints every screen it passes, so a trip longer than two screens first lands one
- * screen short of `top` at once, leaving the smooth scroll only the last screen.
+ * stutters while the browser paints every screen it passes, so a trip longer than three screens first lands two
+ * screens short of `top` at once, leaving the smooth scroll only the last two screens.
  */
 export function approach(top: number) {
   const distance = top - window.scrollY;
-  const screen = window.innerHeight;
-  if (Math.abs(distance) > screen * 2) {
-    window.scrollTo({ top: top - Math.sign(distance) * screen, behavior: "instant" });
+  const glide = window.innerHeight * 2;
+  if (Math.abs(distance) > glide * 1.5) {
+    window.scrollTo({ top: top - Math.sign(distance) * glide, behavior: "instant" });
   }
 }
 

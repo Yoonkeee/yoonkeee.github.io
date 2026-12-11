@@ -4,14 +4,14 @@
   /* Its right edge sits on the content's right edge (the centered container minus its gutter), at least 16px from the window edge. */
   --content-edge: max(var(--gutter), (100% - var(--container-max, 1400px)) / 2, 16px + env(safe-area-inset-right));
   right: var(--content-edge);
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  bottom: calc(24px + env(safe-area-inset-bottom));
   /* Spans the content width so a long return label shrinks instead of running off the left edge. */
   left: var(--content-edge);
   z-index: 10;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   pointer-events: none;
 }
 
