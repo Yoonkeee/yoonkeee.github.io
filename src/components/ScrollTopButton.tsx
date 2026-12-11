@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpIcon } from "./icons";
+import { approach } from "./InPageLinks";
 import { ReturnButton } from "./ReturnButton";
 import styles from "./ScrollTopButton.module.css";
 
@@ -28,6 +29,7 @@ export function ScrollTopButton() {
   }, []);
 
   const scrollToTop = () => {
+    approach(0);
     window.scrollTo({ top: 0 });
     // The button hides at the top, so keyboard focus moves to the first link in the header instead of being dropped.
     document.querySelector<HTMLElement>("header a")?.focus({ preventScroll: true });

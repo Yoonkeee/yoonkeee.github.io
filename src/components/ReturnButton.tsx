@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IN_PAGE_JUMP } from "./InPageLinks";
+import { approach, IN_PAGE_JUMP } from "./InPageLinks";
 import { ReturnIcon } from "./icons";
 import styles from "./ReturnButton.module.css";
 
@@ -68,6 +68,7 @@ export function ReturnButton() {
     if (!from) return;
     origin.current = null;
     setVisible(false);
+    approach(from.top);
     window.scrollTo({ top: from.top });
     // The button fades away, so keyboard focus returns to the link the jump started from.
     from.link.focus({ preventScroll: true });

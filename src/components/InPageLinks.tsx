@@ -6,6 +6,19 @@ import { useEffect } from "react";
 export const IN_PAGE_JUMP = "in-page-jump";
 
 /**
+ * Call before a smooth scroll to `top`. A smooth scroll across the whole page moves hundreds of pixels a frame and
+ * stutters while the browser paints every screen it passes, so a trip longer than two screens first lands one
+ * screen short of `top` at once, leaving the smooth scroll only the last screen.
+ */
+export function approach(top: number) {
+  const distance = top - window.scrollY;
+  const screen = window.innerHeight;
+  if (Math.abs(distance) > screen * 2) {
+    window.scrollTo({ top: top - Math.sign(distance) * screen, behavior: "instant" });
+  }
+}
+
+/**
  * Same-page anchor links scroll without adding a history entry or a #fragment to the URL,
  * so Back leaves the page instead of stepping through every section that was visited.
  */
@@ -22,6 +35,7 @@ export function InPageLinks() {
 
       event.preventDefault();
       window.dispatchEvent(new CustomEvent(IN_PAGE_JUMP, { detail: link }));
+      approach(target.getBoundingClientRect().top + window.scrollY);
       target.scrollIntoView({ block: "start" });
       // Fragment navigation moves keyboard focus to the target; keep that for skip links and section jumps.
       if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
